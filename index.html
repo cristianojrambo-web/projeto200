@@ -4752,12 +4752,14 @@ async function processRenovImport(){
             }
           });
           if(bestMatch) ownerUserId = bestMatch;
-          if(novos<3) console.log('DEBUG MATCH produtor:', JSON.stringify(p.produtor), '| words:', produtorWords, '| profiles:', Object.keys(profileByName), '| matched:', bestMatch);
-        } else {
-          if(novos<3) console.log('DEBUG MATCH produtor PADRAO/vazio:', JSON.stringify(p.produtor));
+        }
+        // Fallback: when no producer name or no match, use the existing contact's owner (by CPF).
+        // This handles spreadsheets that don't include a Produtor column (e.g. EGS Dec 2026+).
+        if(!ownerUserId && matched && matched.user_id){
+          ownerUserId = matched.user_id;
         }
         // Renovações requires a non-null owner (unlike Oportunidades' shared PADRÃO pool).
-        // When no corretor could be matched, fall back to the importing master and flag for review.
+        // When no corretor could be matched even by contact owner, fall back to the importing master and flag for review.
         const needsReview = !ownerUserId;
         if(needsReview) ownerUserId = currentUser.id;
 
