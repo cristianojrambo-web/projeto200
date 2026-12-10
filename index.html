@@ -4758,6 +4758,7 @@ async function processRenovImport(){
         if(!ownerUserId && matched && matched.user_id){
           ownerUserId = matched.user_id;
         }
+        if(novos<5) console.log('DEBUG RENOV:', 'produtor=', JSON.stringify(p.produtor), '| isPadrao=', isPadrao, '| cpf=', (p.cpf||'').replace(/\D/g,'').slice(0,5)+'...', '| matched=', matched?{id:matched.id,user_id:matched.user_id}:'null', '| ownerUserId=', ownerUserId, '| currentUser=', currentUser.id);
         // Renovações requires a non-null owner (unlike Oportunidades' shared PADRÃO pool).
         // When no corretor could be matched even by contact owner, fall back to the importing master and flag for review.
         const needsReview = !ownerUserId;
