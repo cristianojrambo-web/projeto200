@@ -4752,6 +4752,9 @@ async function processRenovImport(){
             }
           });
           if(bestMatch) ownerUserId = bestMatch;
+          if(novos<3) console.log('DEBUG MATCH produtor:', JSON.stringify(p.produtor), '| words:', produtorWords, '| profiles:', Object.keys(profileByName), '| matched:', bestMatch);
+        } else {
+          if(novos<3) console.log('DEBUG MATCH produtor PADRAO/vazio:', JSON.stringify(p.produtor));
         }
         // Renovações requires a non-null owner (unlike Oportunidades' shared PADRÃO pool).
         // When no corretor could be matched, fall back to the importing master and flag for review.
